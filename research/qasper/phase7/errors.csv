@@ -1,0 +1,6 @@
+method,loss,lost_full,zero_full,wrong_bool,grounded_zero,unsupported_exact,invalid,citation_gap,abstain,judge_failed,judged,clipped
+bm25,23,20,11,1,65,12,4,57,194,18,882,226
+dense,28,26,19,1,58,8,7,49,99,25,970,168
+hybrid,28,25,14,2,55,7,6,57,118,23,953,225
+rerank,29,27,21,1,56,10,2,53,65,21,1008,226
+dense_rerank,30,26,24,1,54,12,9,62,63,24,1007,220

@@ -1,0 +1,279 @@
+{
+  "config": {
+    "model": "BAAI/bge-small-en-v1.5",
+    "revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+    "dimensions": 384,
+    "dtype": "float32",
+    "pooling": "CLS, L2 normalized",
+    "query_prefix": "Represent this sentence for searching relevant passages: ",
+    "passage_prefix": "",
+    "limit": 510,
+    "window": 400,
+    "overlap": 80,
+    "bm25": {
+      "k1": 1.5,
+      "b": 0.75,
+      "epsilon": 0.25
+    },
+    "format_version": 1
+  },
+  "weights_sha256": "3c9f31665447c8911517620762200d2245a2518d6e7208acc78cd9db317e21ad",
+  "device": "cpu",
+  "platform": "macOS-26.6.2-arm64-arm-64bit",
+  "python": "3.12.1",
+  "batch_size": 16,
+  "versions": {
+    "torch": "2.13.0",
+    "numpy": "2.4.6",
+    "transformers": "5.15.0",
+    "tokenizers": "0.22.2",
+    "huggingface-hub": "1.27.0",
+    "rank-bm25": "0.2.2"
+  },
+  "sample": "First 20 training papers in prepared file order",
+  "papers": [
+    "1909.00694",
+    "2003.07723",
+    "1705.09665",
+    "1908.06606",
+    "1811.00942",
+    "1805.02400",
+    "1907.05664",
+    "1910.14497",
+    "1912.02481",
+    "1810.04528",
+    "2002.02224",
+    "2003.07433",
+    "2003.12218",
+    "1904.09678",
+    "2003.06651",
+    "1910.04269",
+    "1906.00378",
+    "1912.13072",
+    "1712.09127",
+    "2001.00137"
+  ],
+  "counts": {
+    "paragraphs": 1622,
+    "empty": 169,
+    "oversized": 3,
+    "units": 1457,
+    "content_tokens_including_overlap": 111555,
+    "built": 20
+  },
+  "indexable_parents": 1453,
+  "storage_bytes": {
+    "dense.npy": 2240512,
+    "units.json": 1714898,
+    "manifest.json": 43607,
+    "bm25.json": 1448079
+  },
+  "seconds": {
+    "total": 15.792650582967326,
+    "model_setup": 3.734013499924913,
+    "dense_inference": 11.387608208926395
+  },
+  "peak_process_rss_bytes": 1218658304,
+  "estimated_full_seconds": 667.3740096083121,
+  "estimate_basis": "Scale non-model-setup time by 79965 / pilot indexable parents; one model load.",
+  "validation": "PASS: source hash, token counts, span coverage, unique IDs, row order, BM25 state, vector checks and file round trip",
+  "methodology": {
+    "corpus": "Paper-local, split-specific shards. Passage text only, no metadata, questions or labels.",
+    "units": "Intact up to 510 content tokens. Beyond 510 use 400-token windows with stride 320. Preserve source spans and parent IDs.",
+    "sparse": "rank_bm25.BM25Okapi per paper. Lowercase, join spaced decimals and hyphens, whitespace split. No stemming or stopword filtering.",
+    "dense": "Original BGE token IDs with CLS/SEP and attention masks. No truncation. Row order restored after length batching.",
+    "resume": "Per-paper SHA-256 and config checks with round-trip verification. Rebuild incomplete shards."
+  },
+  "tests": {
+    "result": "PASS",
+    "passed": 5,
+    "failed": 0,
+    "scope": "test_index_qasper.py, all pilot shards plus synthetic boundary and corruption cases"
+  },
+  "resume_check": {
+    "cached_papers": 20,
+    "reencoded_papers": 0,
+    "seconds": 0.4523934170138091
+  },
+  "storage_total_bytes": 5447096,
+  "estimated_full_seconds_token_proxy": 901.06,
+  "token_proxy_basis": "Phase 2 rounded split means times paragraph counts / 111555 pilot tokens including overlap, scaling non-setup time. Excludes future overlap in numerator.",
+  "limitations": [
+    "Training pilot only. One paper contributes 526 units. Estimates depend on length, padding, device and load.",
+    "Token boundaries may divide words. Parent aggregation and ranking tie policies are deferred."
+  ],
+  "reproduction": [
+    "python3 src/evaluation/index_qasper.py --batch-size 16",
+    "python3 -m unittest discover -s tests -p 'test_index_qasper.py' -v"
+  ],
+  "full_corpus": {
+    "dataset_revision": "06806e4608976fc2fac0a090ac425d5b2b29caf4",
+    "prepared_sha256": {
+      "train.paragraphs.jsonl": "ae65ba60ce96795e3603da5362ffebdb39fc4427ff02f85f01a86d8a686625df",
+      "validation.paragraphs.jsonl": "e6f38fe593adf43d4e405e9ed9b60cd5a203049d3339244af79e8e220f4e8069",
+      "test.paragraphs.jsonl": "07ea62bb82fe6d37f24f5da20988cd1c9307216593258d8648e029cbfdc109a5"
+    },
+    "build": {
+      "splits": {
+        "train": {
+          "built": 867,
+          "cached": 20,
+          "cached_units": 1457,
+          "paragraphs": 47687,
+          "built_units": 45579,
+          "seconds": 509.22134112520143
+        },
+        "validation": {
+          "built": 281,
+          "cached": 0,
+          "built_units": 13298,
+          "paragraphs": 13594,
+          "seconds": 151.4263683340978
+        },
+        "test": {
+          "built": 416,
+          "cached": 0,
+          "built_units": 19869,
+          "paragraphs": 20221,
+          "seconds": 219.00223674997687
+        }
+      },
+      "config": {
+        "model": "BAAI/bge-small-en-v1.5",
+        "revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+        "dimensions": 384,
+        "dtype": "float32",
+        "pooling": "CLS, L2 normalized",
+        "query_prefix": "Represent this sentence for searching relevant passages: ",
+        "passage_prefix": "",
+        "limit": 510,
+        "window": 400,
+        "overlap": 80,
+        "bm25": {
+          "k1": 1.5,
+          "b": 0.75,
+          "epsilon": 0.25
+        },
+        "format_version": 1
+      },
+      "weights_sha256": "3c9f31665447c8911517620762200d2245a2518d6e7208acc78cd9db317e21ad",
+      "versions": {
+        "torch": "2.13.0",
+        "numpy": "2.4.6",
+        "transformers": "5.15.0",
+        "tokenizers": "0.22.2",
+        "huggingface-hub": "1.27.0",
+        "rank-bm25": "0.2.2"
+      },
+      "device": "cpu",
+      "batch_size": 16,
+      "python": "3.12.1",
+      "platform": "macOS-26.6.2-arm64-arm-64bit",
+      "peak_rss_bytes": 1174487040,
+      "seconds": {
+        "total": 879.934643415967,
+        "setup": 3.432763291988522,
+        "inference": 853.9237505432684
+      }
+    },
+    "validation": {
+      "status": "PASS",
+      "splits": {
+        "train": {
+          "papers": 888,
+          "empty_papers": 1,
+          "bm25_probes": 3548,
+          "scorers": 887,
+          "paragraphs": 47687,
+          "empty": 805,
+          "oversized": 109,
+          "parents": 46882,
+          "units": 47036,
+          "tokens_with_overlap": 4879524
+        },
+        "validation": {
+          "papers": 281,
+          "empty_papers": 0,
+          "bm25_probes": 1124,
+          "scorers": 281,
+          "paragraphs": 13594,
+          "empty": 328,
+          "oversized": 22,
+          "parents": 13266,
+          "units": 13298,
+          "tokens_with_overlap": 1405955
+        },
+        "test": {
+          "papers": 416,
+          "empty_papers": 0,
+          "bm25_probes": 1664,
+          "scorers": 416,
+          "paragraphs": 20221,
+          "empty": 404,
+          "oversized": 33,
+          "parents": 19817,
+          "units": 19869,
+          "tokens_with_overlap": 2034584
+        }
+      },
+      "totals": {
+        "papers": 1585,
+        "empty_papers": 1,
+        "bm25_probes": 6336,
+        "scorers": 1584,
+        "paragraphs": 81502,
+        "empty": 1537,
+        "oversized": 164,
+        "parents": 79965,
+        "units": 80203,
+        "tokens_with_overlap": 8320063
+      },
+      "empty_bodies": [
+        [
+          "train",
+          "1801.07804"
+        ]
+      ],
+      "max_abs_norm_error": 2.384185791015625e-07,
+      "max_abs_bm25_score_difference": 0,
+      "manifest_tree_sha256": "3a3d3ae148fa8801f5be33af115decda666fcc39a7d72dee1b7f92a45e2c238b",
+      "storage_bytes": {
+        "manifest.json": 2679548,
+        "units.json": 118184648,
+        "bm25.json": 108017737,
+        "dense.npy": 123394688
+      },
+      "logical_bytes": 352276621,
+      "pyarrow": "24.0.0",
+      "split_seconds": {
+        "train": 14.900800166884437,
+        "validation": 4.296267916914076,
+        "test": 6.010071041993797
+      },
+      "seconds": 25.538398999953642,
+      "peak_rss_bytes": 166084608
+    },
+    "build_and_validation_seconds": 905.4730424159206,
+    "resume_check": {
+      "seconds": {
+        "total": 12.38208758411929,
+        "setup": 0.0,
+        "inference": 0.0
+      },
+      "nonempty_cached": 1584,
+      "reencoded_units": 0
+    },
+    "tests": {
+      "passed": 8,
+      "failed": 0
+    },
+    "methodology": "README.md, Phase 4 full corpus. No questions, rankings or evaluation labels used.",
+    "bm25_check": "Complete scorer state and four exact score-array comparisons per nonempty paper.",
+    "environment": "System Python with rank_bm25 module and dist-info symlinks from project venv under data/qasper/pilot-deps.",
+    "reproduction": [
+      "python3 src/evaluation/index_qasper_full.py",
+      "python3 src/evaluation/validate_qasper_index.py --finalize",
+      "python3 -m unittest discover -s tests -p 'test_index_qasper.py' -v"
+    ]
+  }
+}

@@ -1,0 +1,198 @@
+{
+  "dataset_revision": "06806e4608976fc2fac0a090ac425d5b2b29caf4",
+  "tokenizer_revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+  "splits": {
+    "train": {
+      "unmatched": 0,
+      "papers": 888,
+      "paragraphs": 47687,
+      "empty": 805,
+      "oversized": 109,
+      "eligible": 1849,
+      "questions": 2593,
+      "multiple_annotations": 82,
+      "annotations": 2675,
+      "complete_annotations": 1903,
+      "evidence": 4209,
+      "paragraph": 3670,
+      "whitespace": 142,
+      "no_complete_evidence": 466,
+      "table": 326,
+      "mixed": 7,
+      "heading": 147,
+      "figure": 60,
+      "unanswerable": 271,
+      "ambiguous": 6
+    },
+    "validation": {
+      "unmatched": 0,
+      "papers": 281,
+      "paragraphs": 13594,
+      "empty": 328,
+      "oversized": 22,
+      "eligible": 745,
+      "questions": 1005,
+      "multiple_annotations": 744,
+      "annotations": 1764,
+      "complete_annotations": 1283,
+      "evidence": 2808,
+      "paragraph": 2414,
+      "whitespace": 77,
+      "table": 227,
+      "no_complete_evidence": 125,
+      "mixed": 75,
+      "heading": 129,
+      "unanswerable": 60,
+      "ambiguous": 12,
+      "figure": 26
+    },
+    "test": {
+      "unmatched": 0,
+      "papers": 416,
+      "paragraphs": 20221,
+      "empty": 404,
+      "oversized": 33,
+      "eligible": 1094,
+      "questions": 1451,
+      "multiple_annotations": 1427,
+      "annotations": 3554,
+      "complete_annotations": 2607,
+      "evidence": 5744,
+      "paragraph": 5053,
+      "whitespace": 208,
+      "heading": 222,
+      "table": 410,
+      "mixed": 164,
+      "figure": 49,
+      "unanswerable": 79,
+      "no_complete_evidence": 114,
+      "ambiguous": 10
+    }
+  },
+  "examples": {
+    "exact": {
+      "question": "What is the seed lexicon?",
+      "question_id": "753990d0b621d390ed58f20c4d9e4f065f0dc672",
+      "paper_id": "1909.00694",
+      "eligibility": "eligible",
+      "annotation_id": "31e85022a847f37c15fd0415f3c450c74c8e4755",
+      "reference": "a vocabulary of positive and negative predicates that helps determine the polarity score of an event",
+      "evidence": {
+        "text": "The seed lexicon consists of positive and negative predicates. If the predicate of an extracted event is in the seed lexicon and does not involve complex phenomena like negation, we assign the corresponding polarity score ($+1$ for positive events and $-1$ for negative events) to the event. We expect the model to automatically learn complex phenomena through label propagation. Based on the availability of scores and the types of discourse relations, we classify the extracted event pairs into the following three types.",
+        "category": "paragraph",
+        "method": "exact",
+        "paragraph_ids": [
+          "1909.00694_4_1"
+        ],
+        "usable": true
+      }
+    },
+    "table": {
+      "question": "What are the results?",
+      "question_id": "9d578ddccc27dd849244d632dd0f6bf27348ad81",
+      "paper_id": "1909.00694",
+      "eligibility": "no_complete_evidence",
+      "annotation_id": "1e5e867244ea656c4b7632628086209cf9bae5fa",
+      "reference": "Using all data to train: AL -- BiGRU achieved 0.843 accuracy, AL -- BERT achieved 0.863 accuracy, AL+CA+CO -- BiGRU achieved 0.866 accuracy, AL+CA+CO -- BERT achieved 0.835, accuracy, ACP -- BiGRU achieved 0.919 accuracy, ACP -- BERT achived 0.933, accuracy, ACP+AL+CA+CO -- BiGRU achieved 0.917 accuracy, ACP+AL+CA+CO -- BERT achieved 0.913 accuracy. \nUsing a subset to train: BERT achieved 0.876 accuracy using ACP (6K), BERT achieved 0.886 accuracy using ACP (6K) + AL, BiGRU achieved 0.830 accuracy using ACP (6K), BiGRU achieved 0.879 accuracy using ACP (6K) + AL + CA + CO.",
+      "evidence": {
+        "text": "FLOAT SELECTED: Table 3: Performance of various models on the ACP test set.",
+        "category": "table",
+        "method": null,
+        "paragraph_ids": [],
+        "usable": false
+      }
+    },
+    "heading": {
+      "question": "What baselines is the proposed model compared against?",
+      "question_id": "85d1831c28d3c19c84472589a252e28e9884500f",
+      "paper_id": "1908.06606",
+      "eligibility": "no_complete_evidence",
+      "annotation_id": "0de2087bf0e46b14042de2a6e707bbf544a04556",
+      "reference": [
+        "BERT-Base",
+        "QANet"
+      ],
+      "evidence": {
+        "text": "Experimental Studies ::: Comparison with State-of-the-art Methods",
+        "category": "heading",
+        "method": null,
+        "paragraph_ids": [],
+        "usable": false
+      }
+    },
+    "figure": {
+      "question": "How is the clinical text structuring task defined?",
+      "question_id": "1959e0ebc21fafdf1dd20c6ea054161ba7446f61",
+      "paper_id": "1908.06606",
+      "eligibility": "eligible",
+      "annotation_id": "6d56080358bb7f22dd764934ffcd6d4e93fef0b2",
+      "reference": [
+        "Clinical text structuring (CTS) is a critical task for fetching medical research data from electronic health records (EHRs), where structural patient medical data, such as whether the patient has specific symptoms, diseases, or what the tumor size is, how far from the tumor is cut at during the surgery, or what the specific laboratory test result is, are obtained.",
+        "Unlike the traditional CTS task, our QA-CTS task aims to discover the most related text from original paragraph text. "
+      ],
+      "evidence": {
+        "text": "FLOAT SELECTED: Fig. 1. An illustrative example of QA-CTS task.",
+        "category": "figure",
+        "method": null,
+        "paragraph_ids": [],
+        "usable": false
+      }
+    },
+    "whitespace": {
+      "question": "Is ROUGE their only baseline?",
+      "question_id": "7aa8375cdf4690fc3b9b1799b0f5a9ec1c1736ed",
+      "paper_id": "1809.08731",
+      "eligibility": "eligible",
+      "annotation_id": "24ebf6cd50b3f873f013cd206aa999a4aa841317",
+      "reference": false,
+      "evidence": {
+        "text": "We further compare to the negative LM cross-entropy, i.e., the log-probability which is only normalized by sentence length. The score of a sentence $S$ is calculated as",
+        "category": "paragraph",
+        "method": "whitespace",
+        "paragraph_ids": [
+          "1809.08731_9_2"
+        ],
+        "usable": true
+      }
+    },
+    "ambiguous": {
+      "question": "what are the state of the art approaches?",
+      "question_id": "c87b2dd5c439d5e68841a705dd81323ec0d64c97",
+      "paper_id": "1808.05902",
+      "eligibility": "no_complete_evidence",
+      "annotation_id": "f9f64e8dcd09a7ad61a46512180dec3915bf9d23",
+      "reference": [
+        "Bosch 2006 (mv)",
+        "LDA + LogReg (mv)",
+        "LDA + Raykar",
+        "LDA + Rodrigues",
+        "Blei 2003 (mv)",
+        "sLDA (mv)"
+      ],
+      "evidence": {
+        "text": "[itemsep=0.02cm]",
+        "category": "ambiguous",
+        "method": "exact",
+        "paragraph_ids": [
+          "1808.05902_11_3",
+          "1808.05902_12_3"
+        ],
+        "usable": false
+      }
+    }
+  },
+  "validation": {
+    "result": "PASS",
+    "unique_papers": 1585,
+    "unique_questions": 5049,
+    "unique_paragraphs": 81502,
+    "sha256": {
+      "train.paragraphs.jsonl": "ae65ba60ce96795e3603da5362ffebdb39fc4427ff02f85f01a86d8a686625df",
+      "train.questions.jsonl": "867a695c974f23078896871f0716d7d2fd5bd173477ea6fbf4f9672fe0a75a52",
+      "validation.paragraphs.jsonl": "e6f38fe593adf43d4e405e9ed9b60cd5a203049d3339244af79e8e220f4e8069",
+      "validation.questions.jsonl": "5f250ec13610c9b7ffdacad104fd96ed4a784d22f737cbfc74e86ed89e3d6e46",
+      "test.paragraphs.jsonl": "07ea62bb82fe6d37f24f5da20988cd1c9307216593258d8648e029cbfdc109a5",
+      "test.questions.jsonl": "4681840a94c5815c32ed085f7e99b93325168652787e231a39dfaf6ce45ef13e"
+    }
+  }
+}

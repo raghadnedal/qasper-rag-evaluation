@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "Please cite the independent research manuscript and record the repository version used."
+type: software
+title: "Comparative Evaluation of Retrieval Strategies in Retrieval-Augmented Generation for Scientific Question Answering"
+authors:
+  - family-names: Abed
+    given-names: Raghad
+    affiliation: "Islamic University of Gaza, Palestine"
+version: "1.0.0"
+keywords:
+  - QASPER
+  - scientific question answering
+  - retrieval-augmented generation
+  - information retrieval
